@@ -9,7 +9,11 @@
   <ItemGroup>
     <Compile Include="Models.fs" />
     <Compile Include="QuestionBank.fs" />
+    <Compile Include="QuizEngine.fs" />
+    <Compile Include="AnswerManager.fs" />
     <Compile Include="Scoring.fs" />
+    <Compile Include="Results.fs" />
+    <Compile Include="UI\ResultsForm.fs" />
     <Compile Include="UI\MainForm.fs" />
     <Compile Include="Program.fs" />
   </ItemGroup>
