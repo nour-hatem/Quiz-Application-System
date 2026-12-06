@@ -7,6 +7,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{827E0CD3-B72
 EndProject
 Project("{F2A71F9B-5D33-465A-A702-920D77279786}") = "QuizApplication", "src\QuizApplication\QuizApplication.fsproj", "{27BEEDD4-2ED8-453C-BE03-84DD4992E6CB}"
 EndProject
+Project("{F2A71F9B-5D33-465A-A702-920D77279786}") = "QuizApplication.Tests", "tests\QuizApplication.Tests\QuizApplication.Tests.fsproj", "{233C845B-1DFB-4041-97F4-BE55C73E841B}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -29,11 +31,26 @@ Global
 		{27BEEDD4-2ED8-453C-BE03-84DD4992E6CB}.Release|x64.Build.0 = Release|Any CPU
 		{27BEEDD4-2ED8-453C-BE03-84DD4992E6CB}.Release|x86.ActiveCfg = Release|Any CPU
 		{27BEEDD4-2ED8-453C-BE03-84DD4992E6CB}.Release|x86.Build.0 = Release|Any CPU
+		{233C845B-1DFB-4041-97F4-BE55C73E841B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{233C845B-1DFB-4041-97F4-BE55C73E841B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{233C845B-1DFB-4041-97F4-BE55C73E841B}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{233C845B-1DFB-4041-97F4-BE55C73E841B}.Debug|x64.Build.0 = Debug|Any CPU
+		{233C845B-1DFB-4041-97F4-BE55C73E841B}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{233C845B-1DFB-4041-97F4-BE55C73E841B}.Debug|x86.Build.0 = Debug|Any CPU
+		{233C845B-1DFB-4041-97F4-BE55C73E841B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{233C845B-1DFB-4041-97F4-BE55C73E841B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{233C845B-1DFB-4041-97F4-BE55C73E841B}.Release|x64.ActiveCfg = Release|Any CPU
+		{233C845B-1DFB-4041-97F4-BE55C73E841B}.Release|x64.Build.0 = Release|Any CPU
+		{233C845B-1DFB-4041-97F4-BE55C73E841B}.Release|x86.ActiveCfg = Release|Any CPU
+		{233C845B-1DFB-4041-97F4-BE55C73E841B}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{27BEEDD4-2ED8-453C-BE03-84DD4992E6CB} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {67C9F5ED-35C7-4DEE-8FF5-DB67F6077106}
 	EndGlobalSection
 EndGlobal
