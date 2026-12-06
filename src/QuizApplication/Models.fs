@@ -23,11 +23,22 @@ type UserAnswer =
     | SelectedOption of optionId: int
     | WrittenText of string
 
+type ConfidenceLevel =
+    | Low
+    | Medium
+    | High
+
+type AnswerSubmission =
+    {
+        Answer: UserAnswer
+        Confidence: ConfidenceLevel
+    }
+
 type QuizState =
     {
         Questions: Question list
         CurrentIndex: int
-        Answers: Map<int, UserAnswer>
+        Answers: Map<int, AnswerSubmission>
     }
 
 type QuizResult =

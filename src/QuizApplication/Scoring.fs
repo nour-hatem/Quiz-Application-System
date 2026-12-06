@@ -32,7 +32,7 @@ module Scoring =
                 match Map.tryFind question.Id state.Answers with
                 | None ->
                     { result with UnansweredCount = result.UnansweredCount + 1 }
-                | Some answer when isCorrect question answer ->
+                | Some submission when isCorrect question submission.Answer ->
                     { result with
                         EarnedPoints = result.EarnedPoints + question.Points
                         CorrectCount = result.CorrectCount + 1 }

@@ -21,3 +21,9 @@ These types and rules are the shared contract for all seven work areas. Coordina
 - `QuizResult` contains earned and possible points plus correct, incorrect, and unanswered counts.
 
 The implementation is in `src/QuizApplication/Models.fs`. Keep this file first in F# compile order; modules that use these types come after it, and `Program.fs` stays last.
+
+## Confidence Meter feature
+
+For each answered question, store both the `UserAnswer` and a required `ConfidenceLevel` (`Low`, `Medium`, or `High`) in `AnswerSubmission`. `AnswerManager.saveAnswer` accepts the question ID, answer, confidence level, and quiz state. Confidence must not affect the score.
+
+`Results.analyzeConfidence` reports correct and incorrect counts for each confidence level overall and by category. High-confidence incorrect answers indicate likely misconceptions; low-confidence correct answers may have been guesses. The UI workstream should require a confidence choice when saving an answer and display this report on the results screen.
