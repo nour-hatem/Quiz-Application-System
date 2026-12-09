@@ -14,6 +14,10 @@ module AnswerManager =
     let getAnswer (questionId: int) (state: QuizState) : AnswerSubmission option =
         Map.tryFind questionId state.Answers
 
+    // Remove a saved answer when the user clears the current response.
+    let removeAnswer (questionId: int) (state: QuizState) : QuizState =
+        { state with Answers = Map.remove questionId state.Answers }
+
     // Get all questions that have not been answered.
     let getUnansweredQuestions (state: QuizState) : Question list =
         state.Questions

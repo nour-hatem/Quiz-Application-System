@@ -113,6 +113,16 @@ let ``getUnansweredQuestions returns only questions without saved answers`` () =
 
     Assert.Equal<int list>([ 2; 3 ], unansweredIds)
 
+[<Fact>]
+let ``Removing a saved answer makes its question unanswered`` () =
+    let state =
+        QuizEngine.createQuiz sampleQuestions
+        |> AnswerManager.saveAnswer 1 (SelectedOption 1) High
+        |> AnswerManager.removeAnswer 1
+
+    Assert.Equal(None, AnswerManager.getAnswer 1 state)
+    Assert.Contains(sampleMcqQuestion, AnswerManager.getUnansweredQuestions state)
+
 // --- 3. Scoring (MCQ by ID, Written exact match, Unanswered) ---
 
 [<Fact>]
@@ -212,3 +222,14 @@ let ``Results.analyzeConfidence tracks overall and per-category confidence stats
     Assert.Equal(1, report.Overall.LowConfidenceIncorrectCount)
     Assert.Equal(0, report.Overall.MediumConfidenceCorrectCount)
     Assert.Equal(2, report.ByCategory.Length)
+
+    let basics = report.ByCategory |> List.find (fun item -> item.Category = Some "F# Basics")
+    Assert.Equal(1, basics.Stats.HighConfidenceCorrectCount)
+
+[<Fact>]
+let ``Changing confidence does not change the quiz score`` () =
+    let initial = QuizEngine.createQuiz sampleQuestions
+    let lowConfidence = initial |> AnswerManager.saveAnswer 1 (SelectedOption 1) Low
+    let highConfidence = initial |> AnswerManager.saveAnswer 1 (SelectedOption 1) High
+
+    Assert.Equal(Scoring.calculateResult lowConfidence, Scoring.calculateResult highConfidence)
